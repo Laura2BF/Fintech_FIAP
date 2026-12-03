@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fintech - Dashboard</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonte Inter (padrão moderno de interfaces Figma) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Seu arquivo CSS separado -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-fintech-dark text-slate-100 min-h-screen flex flex-col">
+
+  <!-- CABEÇALHO -->
+  <header class="bg-fintech-header border-b border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+      <!-- Logo Fintech -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center font-bold text-slate-950 text-lg shadow">
+          F
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Fintech</h1>
+      </div>
+
+      <!-- Usuário e botão Sair -->
+      <div class="flex items-center gap-4">
+        <span class="text-sm sm:text-base text-slate-300">Olá, Utilizador!</span>
+        <a href="#" class="border border-slate-600 hover:border-slate-400 hover:bg-slate-800 text-slate-200 px-3.5 py-1.5 rounded-lg text-sm font-medium transition">
+          Sair
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 flex-1 relative">
+    
+    <!-- Título da Tela -->
+    <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6">Dashboard</h2>
+
+ <!-- CARTÕES SUPERIORES: AVISO, RECEITAS E DESPESAS -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+  
+  <!-- Cartão de Atenção -->
+  <div class="bg-amber-500/10 border border-amber-500/40 rounded-2xl p-6 shadow-lg flex flex-col justify-center">
+    <div class="flex items-center gap-2.5 mb-2">
+      <span class="text-amber-400 text-xl">⚠️</span>
+      <h3 class="text-lg font-semibold text-amber-400">Atenção</h3>
+    </div>
+    <p class="text-sm text-amber-100/90 leading-relaxed">
+      2 Faturas com vencimento agendado para hoje
+    </p>
+  </div>
+
+  <!-- Receitas do mês -->
+  <div class="card-fintech bg-fintech-card border border-slate-700/60 p-6 rounded-2xl shadow-lg min-w-0">
+    <p class="text-sm text-slate-400 font-medium">Receitas do mês</p>
+    <p id="total-receitas" class="text-2xl xl:text-3xl font-bold text-emerald-400 mt-3 whitespace-nowrap">+ R$ 12.450,00</p>
+  </div>
+
+  <!-- Despesas do mês -->
+  <div class="card-fintech bg-fintech-card border border-slate-700/60 p-6 rounded-2xl shadow-lg min-w-0">
+    <p class="text-sm text-slate-400 font-medium">Despesas do mês</p>
+    <p id="total-despesas" class="text-2xl xl:text-3xl font-bold text-rose-400 mt-3 whitespace-nowrap">R$ 4.320,00</p>
+  </div>
+
+</section>
+
+    <!-- SEÇÃO INFERIOR: ÚLTIMAS TRANSAÇÕES -->
+    <section class="bg-fintech-card border border-slate-700/60 rounded-2xl p-6 shadow-lg">
+      <h3 class="text-lg font-semibold text-white mb-4">Últimas transações</h3>
+      
+      <ul id="lista-transacoes" class="divide-y divide-slate-700/60">
+        <li class="py-3.5 flex justify-between items-center">
+          <div>
+            <p class="font-medium text-slate-100">Pix recebido</p>
+            <p class="text-xs text-slate-400 mt-0.5">Receita</p>
+          </div>
+          <span class="font-semibold text-emerald-400">+ R$ 850,00</span>
+        </li>
+
+        <li class="py-3.5 flex justify-between items-center">
+          <div>
+            <p class="font-medium text-slate-100">Pagamento fornecedor</p>
+            <p class="text-xs text-slate-400 mt-0.5">Despesa</p>
+          </div>
+          <span class="font-semibold text-rose-400">- R$ 350,00</span>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- BOTÃO FLUTUANTE "+" NO CANTO INFERIOR DIREITO -->
+  <button id="btn-abrir-modal" title="Novo valor"
+    class="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-3xl shadow-xl shadow-emerald-500/20 flex items-center justify-center transition transform hover:scale-105 cursor-pointer z-40">
+    +
+  </button>
+
+  <!-- ========================================== -->
+  <!-- POPUP (MODAL) "NOVO VALOR" (PÁGINA 5)      -->
+  <!-- ========================================== -->
+  <div id="modal-gasto" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="modal-animado bg-fintech-card border border-slate-700 rounded-2xl shadow-2xl w-full max-w-md p-6">
+      
+      <!-- Cabeçalho do Popup -->
+      <div class="flex justify-between items-center mb-5 pb-3 border-b border-slate-700/70">
+        <h3 class="text-xl font-bold text-white">Novo valor</h3>
+        <button id="btn-fechar-modal" class="text-slate-400 hover:text-white font-bold text-lg px-2 py-1 rounded-lg hover:bg-slate-700/50 transition cursor-pointer">
+          X
+        </button>
+      </div>
+
+      <!-- Formulário -->
+      <form id="form-gasto" class="space-y-4">
+        
+        <div>
+          <label for="tipo" class="block text-sm font-medium text-slate-300 mb-1.5">Tipo de valor</label>
+          <select id="tipo" class="input-fintech w-full rounded-xl px-3.5 py-2.5 text-sm text-white">
+            <option value="Despesa">Despesa</option>
+            <option value="Receita">Receita</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="nome" class="block text-sm font-medium text-slate-300 mb-1.5">Nome</label>
+          <input type="text" id="nome" placeholder="Ex: Netflix" required
+            class="input-fintech w-full rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="valor" class="block text-sm font-medium text-slate-300 mb-1.5">Valor em reais</label>
+            <input type="number" id="valor" step="0.01" min="0.01" placeholder="Ex: 1000.00" required
+              class="input-fintech w-full rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500">
+          </div>
+
+          <div>
+            <label for="data" class="block text-sm font-medium text-slate-300 mb-1.5">Data de pagamento/recebimento</label>
+            <input type="text" id="data" placeholder="Ex: 10/10" required
+              class="input-fintech w-full rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500">
+          </div>
+        </div>
+
+        <div>
+          <label for="descricao" class="block text-sm font-medium text-slate-300 mb-1.5">Descrição (opcional)</label>
+          <input type="text" id="descricao" placeholder="Adicione uma observação..."
+            class="input-fintech w-full rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500">
+        </div>
+
+        <div class="flex items-center gap-2.5 pt-1">
+          <input type="checkbox" id="recorrente" checked
+            class="w-4 h-4 accent-emerald-500 rounded cursor-pointer">
+          <label for="recorrente" class="text-sm text-slate-300 cursor-pointer">Valor recorrente</label>
+        </div>
+
+        <!-- Botão Cadastrar -->
+        <div class="pt-3">
+          <button type="submit" class="w-full py-3 rounded-xl text-sm font-bold text-slate-950 bg-emerald-500 hover:bg-emerald-400 transition shadow-lg shadow-emerald-500/20 cursor-pointer">
+            Cadastrar
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Conectando o JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>

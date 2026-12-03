@@ -1,0 +1,56 @@
+/* Fonte padrão do projeto */
+body {
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Paleta de cores personalizada do tema escuro */
+.bg-fintech-dark {
+  background-color: #0b1120;
+}
+
+.bg-fintech-header {
+  background-color: #111827;
+}
+
+.bg-fintech-card {
+  background-color: #162033;
+}
+
+/* Estilo dos campos de formulário no popup */
+.input-fintech {
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-fintech:focus {
+  outline: none;
+  border-color: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+}
+
+/* Efeito suave nos cartões */
+.card-fintech {
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card-fintech:hover {
+  transform: translateY(-3px);
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+/* Animação de entrada do popup */
+.modal-animado {
+  animation: abrirPopup 0.2s ease-out;
+}
+
+@keyframes abrirPopup {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
