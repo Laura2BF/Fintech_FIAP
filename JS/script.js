@@ -6,7 +6,7 @@ const listaTransacoes = document.getElementById('lista-transacoes');
 const totalReceitasEl = document.getElementById('total-receitas');
 const totalDespesasEl = document.getElementById('total-despesas');
 
-// Valores iniciais idênticos ao protótipo do Figma
+// Valores iniciais
 let totalReceitas = 12450.00;
 let totalDespesas = 4320.00;
 
